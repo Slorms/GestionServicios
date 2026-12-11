@@ -47,6 +47,7 @@
             btnVerDetalles = new Button();
             btnActualizarEstado = new Button();
             btnCerrar = new Button();
+            btnExportarCSV = new Button();
             pnlEncabezado.SuspendLayout();
             pnlFiltros.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvOrdenes).BeginInit();
@@ -272,12 +273,28 @@
             btnCerrar.UseVisualStyleBackColor = false;
             btnCerrar.Click += btnCerrar_Click;
             // 
+            // btnExportarCSV
+            // 
+            btnExportarCSV.BackColor = Color.FromArgb(39, 120, 80);
+            btnExportarCSV.Cursor = Cursors.Hand;
+            btnExportarCSV.FlatStyle = FlatStyle.Flat;
+            btnExportarCSV.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnExportarCSV.ForeColor = Color.White;
+            btnExportarCSV.Location = new Point(690, 590);
+            btnExportarCSV.Name = "btnExportarCSV";
+            btnExportarCSV.Size = new Size(150, 35);
+            btnExportarCSV.TabIndex = 13;
+            btnExportarCSV.Text = "Exportar CSV";
+            btnExportarCSV.UseVisualStyleBackColor = false;
+            btnExportarCSV.Click += btnExportarCSV_Click;
+            // 
             // FrmConsultaOrdenes
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1084, 661);
+            Controls.Add(btnExportarCSV);
             Controls.Add(btnCerrar);
             Controls.Add(btnActualizarEstado);
             Controls.Add(btnVerDetalles);
@@ -316,5 +333,6 @@
         private Button btnVerDetalles;
         private Button btnActualizarEstado;
         private Button btnCerrar;
+        private Button btnExportarCSV;
     }
 }
