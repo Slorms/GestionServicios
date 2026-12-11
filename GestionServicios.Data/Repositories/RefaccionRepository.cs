@@ -245,5 +245,130 @@ namespace GestionServicios.Data.Repositories
 
             return refacciones;
         }
+
+        public (int Insertadas, int Actualizadas) SincronizarImportacion(
+            List<Refaccion> refacciones)
+        {
+            int insertadas = 0;
+            int actualizadas = 0;
+
+            using (SqlConnection connection = _databaseConnection.GetConnection())
+            {
+                connection.Open();
+
+                using (SqlTransaction transaction = connection.BeginTransaction())
+                {
+                    try
+                    {
+                        // Obtener los códigos existentes en memoria.
+                        Dictionary<string, int> existentes =
+                            new(StringComparer.OrdinalIgnoreCase);
+
+                        string consulta = @"
+                    SELECT IdRefaccion, Codigo
+                    FROM Refacciones WITH (UPDLOCK, HOLDLOCK);";
+
+                        using (SqlCommand command = new SqlCommand(
+                            consulta, connection, transaction))
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                existentes[reader.GetString(1)] =
+                                    reader.GetInt32(0);
+                            }
+                        }
+
+                        foreach (Refaccion refaccion in refacciones)
+                        {
+                            if (existentes.TryGetValue(
+                                refaccion.Codigo, out int idExistente))
+                            {
+                                // Si existe, actualizar únicamente el precio.
+                                string actualizar = @"
+                            UPDATE Refacciones
+                            SET Precio = @Precio
+                            WHERE IdRefaccion = @IdRefaccion;";
+
+                                using SqlCommand command = new SqlCommand(
+                                    actualizar, connection, transaction);
+
+                                SqlParameter precio = command.Parameters.Add(
+                                    "@Precio", SqlDbType.Decimal);
+
+                                precio.Precision = 12;
+                                precio.Scale = 2;
+                                precio.Value = refaccion.Precio;
+
+                                command.Parameters.Add(
+                                    "@IdRefaccion", SqlDbType.Int).Value =
+                                    idExistente;
+
+                                command.ExecuteNonQuery();
+                                actualizadas++;
+                            }
+                            else
+                            {
+                                // Si no existe, insertar una refacción nueva.
+                                string insertar = @"
+                            INSERT INTO Refacciones
+                            (Codigo, Nombre, Descripcion, Precio, Stock, Activo)
+                            VALUES
+                            (@Codigo, @Nombre, @Descripcion,
+                             @Precio, @Stock, @Activo);";
+
+                                using SqlCommand command = new SqlCommand(
+                                    insertar, connection, transaction);
+
+                                command.Parameters.Add(
+                                    "@Codigo", SqlDbType.NVarChar, 50).Value =
+                                    refaccion.Codigo;
+
+                                command.Parameters.Add(
+                                    "@Nombre", SqlDbType.NVarChar, 100).Value =
+                                    refaccion.Nombre;
+
+                                command.Parameters.Add(
+                                    "@Descripcion", SqlDbType.NVarChar, 250).Value =
+                                    string.IsNullOrWhiteSpace(refaccion.Descripcion)
+                                        ? DBNull.Value
+                                        : refaccion.Descripcion;
+
+                                SqlParameter precio = command.Parameters.Add(
+                                    "@Precio", SqlDbType.Decimal);
+
+                                precio.Precision = 12;
+                                precio.Scale = 2;
+                                precio.Value = refaccion.Precio;
+
+                                command.Parameters.Add(
+                                    "@Stock", SqlDbType.Int).Value =
+                                    refaccion.Stock;
+
+                                command.Parameters.Add(
+                                    "@Activo", SqlDbType.Bit).Value =
+                                    refaccion.Activo;
+
+                                command.ExecuteNonQuery();
+                                insertadas++;
+
+                                existentes.Add(refaccion.Codigo, 0);
+                            }
+                        }
+
+                        transaction.Commit();
+
+                        return (insertadas, actualizadas);
+                    }
+                    catch
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
+            }
+        }
+
+
     }
 }
