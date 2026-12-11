@@ -129,6 +129,7 @@ namespace GestionServicios.Forms
             lblCantidad.Text = T("CantidadDetalleOrden");
             btnAgregarDetalle.Text = T("AgregarDetalleOrden");
 
+            btnCerrar.Text = _idiomaService.ObtenerTexto("CerrarFormulario", _idioma);
             btnGuardar.Text = T("GuardarOrden");
             btnActualizarEstado.Text = T("ActualizarEstadoOrden");
             btnLimpiar.Text = T("Limpiar");
@@ -866,5 +867,9 @@ namespace GestionServicios.Forms
             }
         }
 
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
     }
 }

@@ -57,6 +57,7 @@
             // 
             pnlEncabezado.BackColor = Color.FromArgb(32, 54, 87);
             pnlEncabezado.Controls.Add(lblSubtitulo);
+            pnlEncabezado.Controls.Add(btnCerrar);
             pnlEncabezado.Controls.Add(lblTitulo);
             pnlEncabezado.Location = new Point(0, 0);
             pnlEncabezado.Name = "pnlEncabezado";
@@ -265,7 +266,7 @@
             btnCerrar.FlatStyle = FlatStyle.Flat;
             btnCerrar.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnCerrar.ForeColor = Color.FromArgb(45, 55, 72);
-            btnCerrar.Location = new Point(914, 590);
+            btnCerrar.Location = new Point(914, 19);
             btnCerrar.Name = "btnCerrar";
             btnCerrar.Size = new Size(150, 35);
             btnCerrar.TabIndex = 12;
@@ -280,7 +281,7 @@
             btnExportarCSV.FlatStyle = FlatStyle.Flat;
             btnExportarCSV.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnExportarCSV.ForeColor = Color.White;
-            btnExportarCSV.Location = new Point(690, 590);
+            btnExportarCSV.Location = new Point(914, 590);
             btnExportarCSV.Name = "btnExportarCSV";
             btnExportarCSV.Size = new Size(150, 35);
             btnExportarCSV.TabIndex = 13;
@@ -295,7 +296,6 @@
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1084, 661);
             Controls.Add(btnExportarCSV);
-            Controls.Add(btnCerrar);
             Controls.Add(btnActualizarEstado);
             Controls.Add(btnVerDetalles);
             Controls.Add(dgvOrdenes);

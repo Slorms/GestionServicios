@@ -89,6 +89,7 @@ namespace GestionServicios.Forms
             btnActualizar.Text = T("Actualizar");
             btnDesactivar.Text = T("Desactivar");
             btnLimpiar.Text = T("Limpiar");
+            btnCerrar.Text = _idiomaService.ObtenerTexto("CerrarFormulario", _idioma);
 
             lblListaEquipos.Text = T("ListaEquipos");
         }
@@ -531,6 +532,11 @@ namespace GestionServicios.Forms
             txtModelo.Text = equipo.Modelo;
             txtNumeroSerie.Text = equipo.NumeroSerie ?? string.Empty;
             txtDescripcion.Text = equipo.Descripcion ?? string.Empty;
+        }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

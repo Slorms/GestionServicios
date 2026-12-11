@@ -85,6 +85,7 @@ namespace GestionServicios.Forms
             lblEnProceso.Text = $"● {T("EstadoEnProceso")}";
             lblFinalizada.Text = $"● {T("EstadoFinalizada")}";
             lblCancelada.Text = $"● {T("EstadoCancelada")}";
+            btnCerrar.Text = _idiomaService.ObtenerTexto("CerrarFormulario", _idioma);
         }
 
         /// <summary>
@@ -545,5 +546,9 @@ namespace GestionServicios.Forms
             formulario.ShowDialog(this);
         }
 
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
     }
 }

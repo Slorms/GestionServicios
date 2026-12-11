@@ -78,6 +78,7 @@ namespace GestionServicios.Forms
             btnActualizar.Text = T("Actualizar");
             btnDesactivar.Text = T("Desactivar");
             btnLimpiar.Text = T("Limpiar");
+            btnCerrar.Text = _idiomaService.ObtenerTexto("CerrarFormulario", _idioma);
 
             lblListaServicios.Text = T("ListaServicios");
         }
@@ -442,5 +443,9 @@ namespace GestionServicios.Forms
                 (int)nudDuracion.Maximum);
         }
 
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
     }
 }

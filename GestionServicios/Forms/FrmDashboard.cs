@@ -72,6 +72,7 @@ namespace GestionServicios.Forms
         /// </summary>
         private void AplicarIdioma()
         {
+            btnCerrar.Text = _idiomaService.ObtenerTexto("CerrarFormulario", _idioma);
             Text = T("DashboardTituloVentana");
 
             label1.Text = T("DashboardTituloPrincipal");
@@ -308,6 +309,11 @@ namespace GestionServicios.Forms
             EventArgs e)
         {
             CargarDashboard();
+        }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

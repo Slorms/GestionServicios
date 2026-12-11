@@ -32,7 +32,9 @@
             lblSubtitulo = new Label();
             lblTitulo = new Label();
             grpDatosOrden = new GroupBox();
+            cmbOrden = new ComboBox();
             cmbEstado = new ComboBox();
+            lblOrden = new Label();
             lblEstado = new Label();
             dtpFechaFin = new DateTimePicker();
             lblFechaFin = new Label();
@@ -64,8 +66,7 @@
             btnGuardar = new Button();
             btnActualizarEstado = new Button();
             btnLimpiar = new Button();
-            lblOrden = new Label();
-            cmbOrden = new ComboBox();
+            btnCerrar = new Button();
             pnlEncabezado.SuspendLayout();
             grpDatosOrden.SuspendLayout();
             grpDiagnostico.SuspendLayout();
@@ -77,6 +78,7 @@
             // pnlEncabezado
             // 
             pnlEncabezado.BackColor = Color.FromArgb(23, 43, 77);
+            pnlEncabezado.Controls.Add(btnCerrar);
             pnlEncabezado.Controls.Add(lblSubtitulo);
             pnlEncabezado.Controls.Add(lblTitulo);
             pnlEncabezado.Location = new Point(0, 0);
@@ -128,6 +130,15 @@
             grpDatosOrden.TabStop = false;
             grpDatosOrden.Text = "Datos generales de la orden";
             // 
+            // cmbOrden
+            // 
+            cmbOrden.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbOrden.FormattingEnabled = true;
+            cmbOrden.Location = new Point(660, 162);
+            cmbOrden.Name = "cmbOrden";
+            cmbOrden.Size = new Size(200, 23);
+            cmbOrden.TabIndex = 21;
+            // 
             // cmbEstado
             // 
             cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -136,6 +147,15 @@
             cmbEstado.Name = "cmbEstado";
             cmbEstado.Size = new Size(200, 23);
             cmbEstado.TabIndex = 11;
+            // 
+            // lblOrden
+            // 
+            lblOrden.AutoSize = true;
+            lblOrden.Location = new Point(550, 165);
+            lblOrden.Name = "lblOrden";
+            lblOrden.Size = new Size(105, 15);
+            lblOrden.TabIndex = 12;
+            lblOrden.Text = "Orden a actualizar:";
             // 
             // lblEstado
             // 
@@ -443,23 +463,21 @@
             btnLimpiar.UseVisualStyleBackColor = true;
             btnLimpiar.Click += btnLimpiar_Click;
             // 
-            // lblOrden
+            // btnCerrar
             // 
-            lblOrden.AutoSize = true;
-            lblOrden.Location = new Point(550, 165);
-            lblOrden.Name = "lblOrden";
-            lblOrden.Size = new Size(105, 15);
-            lblOrden.TabIndex = 12;
-            lblOrden.Text = "Orden a actualizar:";
-            // 
-            // cmbOrden
-            // 
-            cmbOrden.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbOrden.FormattingEnabled = true;
-            cmbOrden.Location = new Point(660, 162);
-            cmbOrden.Name = "cmbOrden";
-            cmbOrden.Size = new Size(200, 23);
-            cmbOrden.TabIndex = 21;
+            btnCerrar.BackColor = Color.FromArgb(52, 68, 90);
+            btnCerrar.Cursor = Cursors.Hand;
+            btnCerrar.FlatAppearance.BorderSize = 0;
+            btnCerrar.FlatStyle = FlatStyle.Flat;
+            btnCerrar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnCerrar.ForeColor = Color.White;
+            btnCerrar.Location = new Point(1045, 25);
+            btnCerrar.Name = "btnCerrar";
+            btnCerrar.Size = new Size(110, 38);
+            btnCerrar.TabIndex = 21;
+            btnCerrar.Text = "&Cerrar";
+            btnCerrar.UseVisualStyleBackColor = false;
+            btnCerrar.Click += btnCerrar_Click;
             // 
             // FrmOrdenesServicio
             // 
@@ -535,5 +553,6 @@
         private Button btnActualizarEstado;
         private Label lblOrden;
         private ComboBox cmbOrden;
+        private Button btnCerrar;
     }
 }

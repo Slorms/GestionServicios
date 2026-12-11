@@ -51,6 +51,7 @@
             txtCodigo = new TextBox();
             lblListaRefacciones = new Label();
             dgvRefacciones = new DataGridView();
+            btnCerrar = new Button();
             pnlEncabezado.SuspendLayout();
             grpDatosRefaccion.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudStock).BeginInit();
@@ -60,6 +61,7 @@
             // pnlEncabezado
             // 
             pnlEncabezado.BackColor = Color.FromArgb(23, 43, 77);
+            pnlEncabezado.Controls.Add(btnCerrar);
             pnlEncabezado.Controls.Add(lblSubtitulo);
             pnlEncabezado.Controls.Add(lblTitulo);
             pnlEncabezado.Location = new Point(0, 0);
@@ -305,6 +307,22 @@
             dgvRefacciones.TabIndex = 14;
             dgvRefacciones.CellClick += dgvRefacciones_CellClick;
             // 
+            // btnCerrar
+            // 
+            btnCerrar.BackColor = Color.FromArgb(52, 68, 90);
+            btnCerrar.Cursor = Cursors.Hand;
+            btnCerrar.FlatAppearance.BorderSize = 0;
+            btnCerrar.FlatStyle = FlatStyle.Flat;
+            btnCerrar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnCerrar.ForeColor = Color.White;
+            btnCerrar.Location = new Point(940, 25);
+            btnCerrar.Name = "btnCerrar";
+            btnCerrar.Size = new Size(110, 38);
+            btnCerrar.TabIndex = 15;
+            btnCerrar.Text = "&Cerrar";
+            btnCerrar.UseVisualStyleBackColor = false;
+            btnCerrar.Click += btnCerrar_Click;
+            // 
             // FrmRefacciones
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -357,5 +375,6 @@
         private Button btnActualizar;
         private Label lblListaRefacciones;
         private DataGridView dgvRefacciones;
+        private Button btnCerrar;
     }
 }

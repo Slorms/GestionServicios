@@ -86,6 +86,7 @@ namespace GestionServicios
             btnAgendaServicios.Text = T("MenuAgenda");
             btnDashboard.Text = T("MenuDashboard");
             btnConfiguracion.Text = $"⚙ {T("MenuConfiguracion")}";
+            btnImportarRefacciones.Text = T("ImportacionImportar");
         }
 
         /// <summary>
@@ -238,7 +239,21 @@ namespace GestionServicios
         /// </summary>
         private void btnConfiguracion_Click(object? sender, EventArgs e)
         {
-            using FrmConfiguracion formulario = new FrmConfiguracion();
+            if (_configuracionService == null)
+            {
+                MessageBox.Show(
+                    "No se pudo inicializar la configuración.",
+                    T("Error"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return;
+            }
+
+            using FrmConfiguracion formulario = new FrmConfiguracion(
+                _configuracionService,
+                _idiomaService,
+                _idioma);
 
             if (formulario.ShowDialog() == DialogResult.OK)
             {
@@ -268,6 +283,11 @@ namespace GestionServicios
 
         private void button1_Click(object sender, EventArgs e)
         {
+        }
+
+        private void Form1_Load_1(object sender, EventArgs e)
+        {
+
         }
     }
 }
