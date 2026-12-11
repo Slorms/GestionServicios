@@ -11,14 +11,15 @@ namespace GestionServicios
         private readonly GestionServicios.Data.Connection.DatabaseConnection? _databaseConnection;
         private readonly ConfiguracionService? _configuracionService;
         private readonly IdiomaService _idiomaService;
+
         private string _idioma = "es";
+
         /// <summary>
         /// Constructor utilizado por el diseñador de Windows Forms.
         /// </summary>
         public Form1()
         {
             InitializeComponent();
-            OcultarModulosPendientes();
 
             _idiomaService = new IdiomaService();
         }
@@ -29,7 +30,6 @@ namespace GestionServicios
         public Form1(GestionServicios.Data.Connection.DatabaseConnection databaseConnection)
         {
             InitializeComponent();
-            OcultarModulosPendientes();
 
             _idiomaService = new IdiomaService();
 
@@ -59,7 +59,6 @@ namespace GestionServicios
                 MessageBoxButtons.OK,
                 conectado ? MessageBoxIcon.Information : MessageBoxIcon.Error);
         }
-
 
         /// <summary>
         /// Obtiene el texto correspondiente al idioma configurado.
@@ -146,56 +145,129 @@ namespace GestionServicios
             formularioTecnicos.ShowDialog();
         }
 
+        /// <summary>
+        /// Abre el formulario de gestión de servicios.
+        /// </summary>
         private void btnServicios_Click(object? sender, EventArgs e)
         {
-            MessageBox.Show("Módulo pendiente de integración.");
+            using FrmServicios formularioServicios =
+                new FrmServicios(_databaseConnection!);
+
+            formularioServicios.ShowDialog();
         }
 
+        /// <summary>
+        /// Abre el formulario de gestión de refacciones.
+        /// </summary>
         private void btnRefacciones_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Módulo pendiente de integración.");
+            FrmRefacciones formulario =
+                new FrmRefacciones(_databaseConnection!);
+
+            formulario.ShowDialog();
         }
 
+        /// <summary>
+        /// Abre el formulario de movimientos de inventario.
+        /// </summary>
         private void btnMovimientosInventario_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Módulo pendiente de integración.");
+            FrmMovimientosInventario formulario =
+                new FrmMovimientosInventario(_databaseConnection!);
+
+            formulario.ShowDialog();
         }
 
+        /// <summary>
+        /// Abre el formulario de gestión de órdenes de servicio.
+        /// </summary>
         private void btnOrdenesServicio_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Módulo pendiente de integración.");
+            FrmOrdenesServicio formulario =
+                new FrmOrdenesServicio(_databaseConnection!);
+
+            formulario.ShowDialog();
         }
 
+        /// <summary>
+        /// Abre el formulario de consulta de órdenes de servicio.
+        /// </summary>
         private void btnConsultaOrdenes_Click(object? sender, EventArgs e)
         {
-            MessageBox.Show("Módulo pendiente de integración.");
+            using FrmConsultaOrdenes formulario =
+                new FrmConsultaOrdenes(_databaseConnection!);
+
+            formulario.ShowDialog();
         }
 
+        /// <summary>
+        /// Abre el formulario de agenda semanal de servicios.
+        /// </summary>
         private void btnAgendaServicios_Click(object? sender, EventArgs e)
         {
-            MessageBox.Show("Módulo pendiente de integración.");
+            using FrmAgendaServicios formulario =
+                new FrmAgendaServicios(_databaseConnection!);
+
+            formulario.ShowDialog();
         }
 
+        /// <summary>
+        /// Abre el dashboard como una ventana independiente.
+        /// Evita abrir varias instancias del mismo formulario.
+        /// </summary>
         private void btnDashboard_Click(object? sender, EventArgs e)
         {
-            MessageBox.Show("Módulo pendiente de integración.");
+            foreach (Form formulario in Application.OpenForms)
+            {
+                if (formulario is FrmDashboard)
+                {
+                    formulario.Activate();
+                    return;
+                }
+            }
+
+            FrmDashboard dashboard =
+                new FrmDashboard(_databaseConnection!);
+
+            dashboard.Show();
         }
 
+        /// <summary>
+        /// Abre el formulario de configuración del negocio.
+        /// Actualiza el idioma de la ventana principal si se guardan cambios.
+        /// </summary>
         private void btnConfiguracion_Click(object? sender, EventArgs e)
         {
-            MessageBox.Show("Módulo pendiente de integración.");
+            using FrmConfiguracion formulario = new FrmConfiguracion();
+
+            if (formulario.ShowDialog() == DialogResult.OK)
+            {
+                CargarNombreComercial();
+                AplicarIdioma();
+            }
         }
 
-        private void OcultarModulosPendientes()
+        /// <summary>
+        /// Abre el formulario de importación de refacciones CSV.
+        /// </summary>
+        private void btnImportarRefacciones_Click(object sender, EventArgs e)
         {
-            btnServicios.Visible = false;
-            btnRefacciones.Visible = false;
-            btnMovimientosInventario.Visible = false;
-            btnOrdenesServicio.Visible = false;
-            btnConsultaOrdenes.Visible = false;
-            btnAgendaServicios.Visible = false;
-            btnDashboard.Visible = false;
-            btnConfiguracion.Visible = false;
+            using FrmImportarCSV formulario =
+                new FrmImportarCSV(_databaseConnection!, _idioma);
+
+            formulario.ShowDialog();
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
         }
     }
 }
