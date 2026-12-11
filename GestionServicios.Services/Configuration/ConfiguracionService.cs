@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace GestionServicios.Services.Configuration
 {
@@ -68,40 +69,26 @@ namespace GestionServicios.Services.Configuration
         /// la cadena de conexión existente.
         /// </summary>
         /// <param name="configuracion">Nuevos parámetros del negocio.</param>
-        public void GuardarConfiguracion(
-            ConfiguracionNegocio configuracion)
+        public void GuardarConfiguracion(ConfiguracionNegocio configuracion)
         {
             if (configuracion == null)
-            {
                 throw new ArgumentNullException(nameof(configuracion));
-            }
 
             ValidarConfiguracion(configuracion);
 
-            string contenido = File.ReadAllText(_rutaArchivo);
+            if (!File.Exists(_rutaArchivo))
+                throw new FileNotFoundException(
+                    "No se encontró el archivo appsettings.json.",
+                    _rutaArchivo);
 
-            using JsonDocument documento = JsonDocument.Parse(contenido);
+            JsonObject raiz = JsonNode.Parse(
+                File.ReadAllText(_rutaArchivo)) as JsonObject
+                ?? throw new InvalidDataException("El JSON no es válido.");
 
-            JsonElement raiz = documento.RootElement;
+            raiz["Configuracion"] = JsonSerializer.SerializeToNode(configuracion);
 
-            string connectionStrings =
-                raiz.GetProperty("ConnectionStrings").GetRawText();
-
-            var datos = new
-            {
-                ConnectionStrings =
-                    JsonSerializer.Deserialize<object>(connectionStrings),
-
-                Configuracion = configuracion
-            };
-
-            JsonSerializerOptions opciones = new JsonSerializerOptions
-            {
-                WriteIndented = true
-            };
-
-            string nuevoContenido =
-                JsonSerializer.Serialize(datos, opciones);
+            string nuevoContenido = raiz.ToJsonString(
+                new JsonSerializerOptions { WriteIndented = true });
 
             File.WriteAllText(_rutaArchivo, nuevoContenido);
         }
