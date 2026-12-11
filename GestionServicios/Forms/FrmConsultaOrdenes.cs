@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Text;
 using System.Windows.Forms;
 
@@ -351,6 +352,106 @@ namespace GestionServicios.Forms
         private void btnCerrar_Click(object? sender, EventArgs e)
         {
             Close();
+        }
+
+        /// <summary>
+        /// Exporta las órdenes consultadas a un archivo CSV.
+        /// </summary>
+
+        private void btnExportarCSV_Click(object? sender, EventArgs e)
+        {
+            if (dgvOrdenes.Rows.Count == 0)
+            {
+                MessageBox.Show(
+                    "No hay órdenes para exportar.",
+                    "Exportación",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            using SaveFileDialog guardar = new SaveFileDialog
+            {
+                Title = "Exportar órdenes a CSV",
+                Filter = "Archivo CSV (*.csv)|*.csv",
+                FileName = $"OrdenesServicio_{DateTime.Now:yyyyMMdd_HHmm}.csv",
+                DefaultExt = "csv",
+                AddExtension = true
+            };
+
+            if (guardar.ShowDialog() != DialogResult.OK)
+                return;
+
+            try
+            {
+                DataTable tabla = (DataTable)dgvOrdenes.DataSource!;
+
+                using StreamWriter escritor = new StreamWriter(
+                    guardar.FileName,
+                    false,
+                    new System.Text.UTF8Encoding(true));
+
+                // Encabezados
+                List<string> encabezados = new List<string>();
+
+                foreach (DataColumn columna in tabla.Columns)
+                {
+                    string encabezado = dgvOrdenes.Columns[columna.ColumnName]
+                        .HeaderText;
+
+                    encabezados.Add(EscaparCSV(encabezado));
+                }
+
+                escritor.WriteLine(string.Join(",", encabezados));
+
+                // Registros
+                foreach (DataRow fila in tabla.Rows)
+                {
+                    List<string> valores = new List<string>();
+
+                    foreach (DataColumn columna in tabla.Columns)
+                    {
+                        object dato = fila[columna];
+
+                        string valor = dato == DBNull.Value
+                            ? ""
+                            : dato switch
+                            {
+                                DateTime fecha => fecha.ToString(
+                                    "yyyy-MM-dd HH:mm:ss",
+                                    CultureInfo.InvariantCulture),
+
+                                decimal numero => numero.ToString(
+                                    CultureInfo.InvariantCulture),
+
+                                _ => dato.ToString() ?? ""
+                            };
+
+                        valores.Add(EscaparCSV(valor));
+                    }
+
+                    escritor.WriteLine(string.Join(",", valores));
+                }
+
+                MessageBox.Show(
+                    "Las órdenes se exportaron correctamente.",
+                    "Exportación exitosa",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"No fue posible exportar las órdenes:\n{ex.Message}",
+                    "Error de exportación",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private string EscaparCSV(string valor)
+        {
+            return "\"" + valor.Replace("\"", "\"\"") + "\"";
         }
     }
 }
