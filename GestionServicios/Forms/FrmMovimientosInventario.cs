@@ -79,6 +79,7 @@ namespace GestionServicios.Forms
 
             btnRegistrar.Text = T("RegistrarMovimiento");
             btnLimpiar.Text = T("Limpiar");
+            btnCerrar.Text = _idiomaService.ObtenerTexto("CerrarFormulario", _idioma);
 
             lblHistorial.Text = T("HistorialMovimientos");
         }
@@ -359,6 +360,11 @@ namespace GestionServicios.Forms
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             LimpiarCampos();
+        }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

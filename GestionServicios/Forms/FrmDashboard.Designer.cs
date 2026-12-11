@@ -54,6 +54,7 @@
             lblSinProximasOrdenes = new Label();
             dgvProximasOrdenes = new DataGridView();
             lblTituloProximasOrdenes = new Label();
+            btnCerrar = new Button();
             pnlEncabezado.SuspendLayout();
             pnlPendientes.SuspendLayout();
             pnlEnProceso.SuspendLayout();
@@ -67,7 +68,7 @@
             // pnlEncabezado
             // 
             pnlEncabezado.BackColor = Color.FromArgb(32, 54, 87);
-            pnlEncabezado.Controls.Add(btnActualizarDashboard);
+            pnlEncabezado.Controls.Add(btnCerrar);
             pnlEncabezado.Controls.Add(label2);
             pnlEncabezado.Controls.Add(label1);
             pnlEncabezado.Location = new Point(0, 0);
@@ -81,7 +82,7 @@
             btnActualizarDashboard.FlatStyle = FlatStyle.Flat;
             btnActualizarDashboard.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnActualizarDashboard.ForeColor = Color.White;
-            btnActualizarDashboard.Location = new Point(990, 25);
+            btnActualizarDashboard.Location = new Point(1000, 659);
             btnActualizarDashboard.Name = "btnActualizarDashboard";
             btnActualizarDashboard.Size = new Size(160, 40);
             btnActualizarDashboard.TabIndex = 2;
@@ -348,6 +349,22 @@
             lblTituloProximasOrdenes.TabIndex = 1;
             lblTituloProximasOrdenes.Text = "PRÓXIMAS ÓRDENES";
             // 
+            // btnCerrar
+            // 
+            btnCerrar.BackColor = Color.FromArgb(52, 68, 90);
+            btnCerrar.Cursor = Cursors.Hand;
+            btnCerrar.FlatAppearance.BorderSize = 0;
+            btnCerrar.FlatStyle = FlatStyle.Flat;
+            btnCerrar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnCerrar.ForeColor = Color.White;
+            btnCerrar.Location = new Point(1050, 29);
+            btnCerrar.Name = "btnCerrar";
+            btnCerrar.Size = new Size(110, 38);
+            btnCerrar.TabIndex = 12;
+            btnCerrar.Text = "&Cerrar";
+            btnCerrar.UseVisualStyleBackColor = false;
+            btnCerrar.Click += btnCerrar_Click;
+            // 
             // FrmDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -355,6 +372,7 @@
             BackColor = Color.FromArgb(245, 247, 250);
             ClientSize = new Size(1184, 711);
             Controls.Add(pnlProximasOrdenes);
+            Controls.Add(btnActualizarDashboard);
             Controls.Add(pnlIngresos);
             Controls.Add(pnlCanceladas);
             Controls.Add(pnlFinalizadas);
@@ -408,5 +426,6 @@
         private Label lblTituloProximasOrdenes;
         private Label lblSinProximasOrdenes;
         private Button btnActualizarDashboard;
+        private Button btnCerrar;
     }
 }

@@ -51,6 +51,7 @@
             lblNombre = new Label();
             lblListaTecnicos = new Label();
             dgvTecnicos = new DataGridView();
+            btnCerrar = new Button();
             pnlEncabezado.SuspendLayout();
             grpDatosTecnico.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTecnicos).BeginInit();
@@ -59,6 +60,7 @@
             // pnlEncabezado
             // 
             pnlEncabezado.BackColor = Color.FromArgb(23, 43, 77);
+            pnlEncabezado.Controls.Add(btnCerrar);
             pnlEncabezado.Controls.Add(lblSubtitulo);
             pnlEncabezado.Controls.Add(lblTitulo);
             pnlEncabezado.Location = new Point(0, 0);
@@ -302,6 +304,22 @@
             dgvTecnicos.Size = new Size(1020, 220);
             dgvTecnicos.TabIndex = 11;
             // 
+            // btnCerrar
+            // 
+            btnCerrar.BackColor = Color.FromArgb(52, 68, 90);
+            btnCerrar.Cursor = Cursors.Hand;
+            btnCerrar.FlatAppearance.BorderSize = 0;
+            btnCerrar.FlatStyle = FlatStyle.Flat;
+            btnCerrar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnCerrar.ForeColor = Color.White;
+            btnCerrar.Location = new Point(930, 25);
+            btnCerrar.Name = "btnCerrar";
+            btnCerrar.Size = new Size(110, 38);
+            btnCerrar.TabIndex = 12;
+            btnCerrar.Text = "&Cerrar";
+            btnCerrar.UseVisualStyleBackColor = false;
+            btnCerrar.Click += btnCerrar_Click;
+            // 
             // FrmTecnicos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -352,5 +370,6 @@
         private TextBox txtEspecialidad;
         private Label lblListaTecnicos;
         private DataGridView dgvTecnicos;
+        private Button btnCerrar;
     }
 }

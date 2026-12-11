@@ -44,6 +44,7 @@
             lblFinalizada = new Label();
             lblEnProceso = new Label();
             lblPendiente = new Label();
+            btnCerrar = new Button();
             pnlEncabezado.SuspendLayout();
             pnlNavegacion.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvAgenda).BeginInit();
@@ -53,6 +54,7 @@
             // pnlEncabezado
             // 
             pnlEncabezado.BackColor = Color.FromArgb(32, 54, 87);
+            pnlEncabezado.Controls.Add(btnCerrar);
             pnlEncabezado.Controls.Add(lblSubtitulo);
             pnlEncabezado.Controls.Add(lblTitulo);
             pnlEncabezado.Location = new Point(0, 0);
@@ -233,6 +235,22 @@
             lblPendiente.TabIndex = 5;
             lblPendiente.Text = "● Pendiente";
             // 
+            // btnCerrar
+            // 
+            btnCerrar.BackColor = Color.FromArgb(52, 68, 90);
+            btnCerrar.Cursor = Cursors.Hand;
+            btnCerrar.FlatAppearance.BorderSize = 0;
+            btnCerrar.FlatStyle = FlatStyle.Flat;
+            btnCerrar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnCerrar.ForeColor = Color.White;
+            btnCerrar.Location = new Point(1054, 29);
+            btnCerrar.Name = "btnCerrar";
+            btnCerrar.Size = new Size(110, 38);
+            btnCerrar.TabIndex = 12;
+            btnCerrar.Text = "&Cerrar";
+            btnCerrar.UseVisualStyleBackColor = false;
+            btnCerrar.Click += btnCerrar_Click;
+            // 
             // FrmAgendaServicios
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -276,5 +294,6 @@
         private Label lblFinalizada;
         private Label lblEnProceso;
         private Label lblPendiente;
+        private Button btnCerrar;
     }
 }

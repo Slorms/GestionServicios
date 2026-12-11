@@ -62,6 +62,7 @@
             // 
             pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlEncabezado.BackColor = Color.FromArgb(32, 54, 87);
+            pnlEncabezado.Controls.Add(btnCerrar);
             pnlEncabezado.Controls.Add(lblSubtitulo);
             pnlEncabezado.Controls.Add(lblTitulo);
             pnlEncabezado.Location = new Point(0, 0);
@@ -302,7 +303,7 @@
             btnCerrar.BackColor = Color.FromArgb(230, 234, 239);
             btnCerrar.FlatStyle = FlatStyle.Flat;
             btnCerrar.ForeColor = Color.FromArgb(45, 55, 72);
-            btnCerrar.Location = new Point(680, 18);
+            btnCerrar.Location = new Point(719, 32);
             btnCerrar.Name = "btnCerrar";
             btnCerrar.Size = new Size(145, 35);
             btnCerrar.TabIndex = 10;
@@ -316,7 +317,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(245, 247, 250);
             ClientSize = new Size(884, 561);
-            Controls.Add(btnCerrar);
             Controls.Add(pnlTotales);
             Controls.Add(dgvDetalles);
             Controls.Add(lblConceptos);

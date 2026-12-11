@@ -75,6 +75,7 @@ namespace GestionServicios.Forms
             btnActualizar.Text = _idiomaService.ObtenerTexto("Actualizar", _idioma);
             btnDesactivar.Text = _idiomaService.ObtenerTexto("Desactivar", _idioma);
             btnLimpiar.Text = _idiomaService.ObtenerTexto("Limpiar", _idioma);
+            btnCerrar.Text = _idiomaService.ObtenerTexto("CerrarFormulario", _idioma);
 
             lblListaClientes.Text =
                 _idiomaService.ObtenerTexto("ListaClientes", _idioma);
@@ -386,5 +387,9 @@ namespace GestionServicios.Forms
             }
         }
 
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
     }
 }

@@ -53,6 +53,7 @@
             btnLimpiar = new Button();
             lblListaEquipos = new Label();
             dgvEquipos = new DataGridView();
+            btnCerrar = new Button();
             pnlEncabezado.SuspendLayout();
             grpDatosEquipo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvEquipos).BeginInit();
@@ -61,6 +62,7 @@
             // pnlEncabezado
             // 
             pnlEncabezado.BackColor = Color.FromArgb(36, 50, 71);
+            pnlEncabezado.Controls.Add(btnCerrar);
             pnlEncabezado.Controls.Add(lblSubtitulo);
             pnlEncabezado.Controls.Add(lblTitulo);
             pnlEncabezado.Location = new Point(0, 0);
@@ -321,6 +323,22 @@
             dgvEquipos.TabIndex = 13;
             dgvEquipos.CellClick += dgvEquipos_CellClick;
             // 
+            // btnCerrar
+            // 
+            btnCerrar.BackColor = Color.FromArgb(52, 68, 90);
+            btnCerrar.Cursor = Cursors.Hand;
+            btnCerrar.FlatAppearance.BorderSize = 0;
+            btnCerrar.FlatStyle = FlatStyle.Flat;
+            btnCerrar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnCerrar.ForeColor = Color.White;
+            btnCerrar.Location = new Point(944, 26);
+            btnCerrar.Name = "btnCerrar";
+            btnCerrar.Size = new Size(110, 38);
+            btnCerrar.TabIndex = 14;
+            btnCerrar.Text = "&Cerrar";
+            btnCerrar.UseVisualStyleBackColor = false;
+            btnCerrar.Click += btnCerrar_Click;
+            // 
             // FrmEquipos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -377,5 +395,6 @@
         private Button btnLimpiar;
         private Label lblListaEquipos;
         private DataGridView dgvEquipos;
+        private Button btnCerrar;
     }
 }

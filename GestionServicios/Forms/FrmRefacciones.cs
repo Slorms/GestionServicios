@@ -81,6 +81,7 @@ namespace GestionServicios.Forms
             btnActualizar.Text = T("Actualizar");
             btnDesactivar.Text = T("Desactivar");
             btnLimpiar.Text = T("Limpiar");
+            btnCerrar.Text = _idiomaService.ObtenerTexto("CerrarFormulario", _idioma);
 
             lblListaRefacciones.Text = T("ListaRefacciones");
         }
@@ -529,6 +530,11 @@ namespace GestionServicios.Forms
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             LimpiarCampos();
+        }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }
