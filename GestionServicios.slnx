@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="GestionServicios.Data/GestionServicios.Data.csproj" />
+  <Project Path="GestionServicios.Domain/GestionServicios.Domain.csproj" />
+  <Project Path="GestionServicios.Services/GestionServicios.Services.csproj" />
   <Project Path="GestionServicios/GestionServicios.csproj" />
 </Solution>
