@@ -473,7 +473,17 @@ namespace GestionServicios.Services.Configuration
             { "CsvPrecioInvalido", "Línea {0}: precio inválido." },
             { "CsvStockInvalido", "Línea {0}: stock inválido." },
             { "CsvCodigoDuplicado", "Línea {0}: código duplicado ({1})." },
-            { "CsvFormatoIncorrecto", "Línea {0}: formato CSV incorrecto." }
+            { "CsvFormatoIncorrecto", "Línea {0}: formato CSV incorrecto." },
+            // Exportación de órdenes CSV
+            { "ExportarCSV", "Exportar CSV" },
+            { "ArchivoCSV", "Archivo CSV" },
+            { "SinOrdenesExportar", "No hay órdenes para exportar." },
+            { "TituloExportacion", "Exportación" },
+            { "TituloGuardarOrdenesCSV", "Exportar órdenes a CSV" },
+            { "OrdenesExportadasCorrectamente", "Las órdenes se exportaron correctamente." },
+            { "TituloExportacionExitosa", "Exportación exitosa" },
+            { "ErrorExportarOrdenes", "No fue posible exportar las órdenes:\n{0}" },
+            { "TituloErrorExportacion", "Error de exportación" },
         };
 
         private readonly Dictionary<string, string> _ingles = new()
@@ -941,7 +951,17 @@ namespace GestionServicios.Services.Configuration
             { "CsvPrecioInvalido", "Line {0}: invalid price." },
             { "CsvStockInvalido", "Line {0}: invalid stock." },
             { "CsvCodigoDuplicado", "Line {0}: duplicate code ({1})." },
-            { "CsvFormatoIncorrecto", "Line {0}: incorrect CSV format." }
+            { "CsvFormatoIncorrecto", "Line {0}: incorrect CSV format." },
+            // Service Orders CSV Export
+            { "ExportarCSV", "Export CSV" },
+            { "ArchivoCSV", "CSV File" },
+            { "SinOrdenesExportar", "There are no orders to export." },
+            { "TituloExportacion", "Export" },
+            { "TituloGuardarOrdenesCSV", "Export service orders to CSV" },
+            { "OrdenesExportadasCorrectamente", "The service orders were exported successfully." },
+            { "TituloExportacionExitosa", "Export Successful" },
+            { "ErrorExportarOrdenes", "Unable to export the service orders:\n{0}" },
+            { "TituloErrorExportacion", "Export Error" },
         };
 
         /// <summary>
