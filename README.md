@@ -1,6 +1,18 @@
 # GestionServicios
 
-Sistema de gestión de servicios técnicos desarrollado en C# con Windows Forms y SQL Server. Permite administrar clientes, equipos, órdenes de servicio, técnicos, servicios y refacciones.
+Sistema de gestión de servicios técnicos desarrollado en C# con Windows Forms y SQL Server. Permite administrar clientes, equipos, órdenes de servicio, técnicos, servicios y refacciones, centralizando las operaciones de una empresa dedicada al mantenimiento y reparación de equipos.
+
+## Funcionalidades principales
+
+- Administración de clientes y equipos.
+- Gestión de técnicos y servicios.
+- Registro, consulta y seguimiento de órdenes de servicio.
+- Administración de refacciones e inventario.
+- Importación de refacciones mediante archivos CSV.
+- Exportación de órdenes de servicio a archivos CSV.
+- Interfaz gráfica disponible en español e inglés.
+- Validaciones y manejo de errores.
+- Pruebas automatizadas unitarias y de integración.
 
 ## Tecnologías utilizadas
 
@@ -8,6 +20,7 @@ Sistema de gestión de servicios técnicos desarrollado en C# con Windows Forms 
 - **Framework:** .NET 10
 - **Interfaz gráfica:** Windows Forms
 - **Base de datos:** Microsoft SQL Server
+- **Acceso a datos:** ADO.NET
 - **Pruebas automatizadas:** xUnit
 - **Control de versiones:** Git y GitHub
 - **Importación y exportación:** CSV y JSON
@@ -26,7 +39,7 @@ La solución está organizada en diferentes proyectos para separar responsabilid
 
 ## Requisitos previos
 
-Para ejecutar el proyecto se necesita:
+Para ejecutar el proyecto desde el código fuente se necesita:
 
 - Windows 10 o superior.
 - Visual Studio 2026 o compatible con .NET 10.
@@ -35,7 +48,7 @@ Para ejecutar el proyecto se necesita:
 - SQL Server Management Studio (SSMS).
 - Git.
 
-## Instalación
+## Instalación desde el código fuente
 
 ### 1. Clonar el repositorio
 
@@ -46,13 +59,7 @@ cd GestionServicios
 
 ### 2. Abrir la solución
 
-Abrir el archivo:
-
-```text
-GestionServicios.slnx
-```
-
-Desde Visual Studio.
+Abrir el archivo `GestionServicios.slnx` desde Visual Studio.
 
 ### 3. Configurar la base de datos
 
@@ -104,13 +111,27 @@ GestionServicios.Tests/appsettings.Test.json
 
 Su conexión apunta a `GestionServiciosDB_Test`, evitando modificar la base de datos principal.
 
+### 5. Restaurar dependencias
+
+Desde la terminal, ubicada en la carpeta raíz de la solución, ejecutar:
+
+```bash
+dotnet restore
+```
+
 ## Ejecución del sistema
 
 1. Abrir `GestionServicios.slnx` en Visual Studio.
 2. Restaurar los paquetes NuGet si es necesario.
-3. Configurar la cadena de conexión.
+3. Verificar la configuración de la cadena de conexión.
 4. Establecer `GestionServicios` como proyecto de inicio.
 5. Ejecutar el proyecto.
+
+También es posible compilar desde la terminal:
+
+```bash
+dotnet build
+```
 
 ## Pruebas automatizadas
 
@@ -124,11 +145,23 @@ dotnet test GestionServicios.Tests/GestionServicios.Tests.csproj
 
 También pueden ejecutarse desde Visual Studio mediante **Test Explorer**.
 
-Las pruebas contemplan validaciones de importación CSV y pruebas de acceso a la base de datos de prueba.
+Las pruebas contemplan validaciones de lógica de negocio y operaciones de acceso a la base de datos de prueba.
+
+La base de datos de pruebas es independiente de la base de datos principal, lo que permite realizar verificaciones sin afectar los registros de la aplicación.
+
+## Instalación y distribución
+
+El proyecto contempla la generación de un instalador para sistemas Windows.
+
+El paquete de distribución contendrá el instalador y los archivos adicionales necesarios para realizar la instalación de la aplicación.
 
 ## Control de versiones
 
 El proyecto utiliza Git para administrar los cambios y GitHub para colaborar mediante ramas y Pull Requests.
+
+Repositorio:
+
+https://github.com/Slorms/GestionServicios
 
 Para actualizar el repositorio:
 
@@ -154,13 +187,20 @@ git push -u origin nombre-de-la-rama
 
 La base de datos contempla las siguientes entidades principales:
 
-- Clientes
-- Equipos
-- Técnicos
-- Servicios
-- Órdenes de servicio
-- Detalles de órdenes de servicio
-- Refacciones
-- Movimientos de inventario
-- Importaciones CSV
-- Errores de importación CSV
+- Clientes.
+- Equipos.
+- Técnicos.
+- Servicios.
+- Órdenes de servicio.
+- Detalles de órdenes de servicio.
+- Refacciones.
+- Movimientos de inventario.
+- Importaciones CSV.
+- Errores de importación CSV.
+
+## Autoría
+
+**Proyecto:** GestionServicios  
+**Tipo de aplicación:** Sistema de escritorio  
+**Plataforma:** Windows  
+**Base de datos:** Microsoft SQL Server
