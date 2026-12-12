@@ -90,6 +90,7 @@ namespace GestionServicios.Forms
             btnVerDetalles.Text = T("VerDetallesOrden");
             btnActualizarEstado.Text = T("ActualizarEstadoOrden");
             btnCerrar.Text = T("CerrarFormulario");
+            btnExportarCSV.Text = T("ExportarCSV");
         }
 
         /// <summary>
@@ -358,22 +359,24 @@ namespace GestionServicios.Forms
         /// Exporta las órdenes consultadas a un archivo CSV.
         /// </summary>
 
+
         private void btnExportarCSV_Click(object? sender, EventArgs e)
         {
             if (dgvOrdenes.Rows.Count == 0)
             {
                 MessageBox.Show(
-                    "No hay órdenes para exportar.",
-                    "Exportación",
+                    T("SinOrdenesExportar"),
+                    T("TituloExportacion"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
+
                 return;
             }
 
             using SaveFileDialog guardar = new SaveFileDialog
             {
-                Title = "Exportar órdenes a CSV",
-                Filter = "Archivo CSV (*.csv)|*.csv",
+                Title = T("TituloGuardarOrdenesCSV"),
+                Filter = $"{T("ArchivoCSV")} (*.csv)|*.csv",
                 FileName = $"OrdenesServicio_{DateTime.Now:yyyyMMdd_HHmm}.csv",
                 DefaultExt = "csv",
                 AddExtension = true
@@ -434,20 +437,21 @@ namespace GestionServicios.Forms
                 }
 
                 MessageBox.Show(
-                    "Las órdenes se exportaron correctamente.",
-                    "Exportación exitosa",
+                    T("OrdenesExportadasCorrectamente"),
+                    T("TituloExportacionExitosa"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"No fue posible exportar las órdenes:\n{ex.Message}",
-                    "Error de exportación",
+                    string.Format(T("ErrorExportarOrdenes"), ex.Message),
+                    T("TituloErrorExportacion"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
         }
+
 
         private string EscaparCSV(string valor)
         {
